@@ -31,6 +31,8 @@ const PORT_LABELS = {
   30154: { label: 'ADSBx',  icon: '📡' },
   30156: { label: 'ADSBx',  icon: '📡' },
   30157: { label: 'ADSBx-mlat', icon: '📡' },
+  30334: { label: 'FR24-beast', icon: '✈️' },
+  31003: { label: 'mlat-client', icon: '📡' },
 };
 
 function escapeHtml(s) {
