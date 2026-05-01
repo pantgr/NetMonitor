@@ -1,0 +1,26 @@
+# Python
+venv/
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.pytest_cache/
+
+# PyInstaller
+build/
+dist/
+*.spec
+
+# Local user inventory (personal LAN data — never commit)
+hosts.json
+hosts.json.bak
+hosts.local.json
+_status.json
+_s.json
+
+# IDE / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+*.swp

@@ -1,0 +1,79 @@
+{
+  "groups": [
+    {
+      "name": "Infrastructure",
+      "icon": "🌐",
+      "hosts": [
+        {
+          "name": "Router / Gateway",
+          "ip": "192.168.1.1",
+          "ports": [80, 443, 22],
+          "links": [
+            { "label": "Router GUI", "url": "http://192.168.1.1", "icon": "🛡️" }
+          ]
+        },
+        {
+          "name": "Proxmox / Hypervisor",
+          "ip": "192.168.1.10",
+          "ports": [8006, 22],
+          "links": [
+            { "label": "Proxmox Web UI", "url": "https://192.168.1.10:8006", "icon": "🖥️" }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Servers",
+      "icon": "💻",
+      "hosts": [
+        {
+          "name": "Home Assistant",
+          "ip": "192.168.1.20",
+          "ports": [8123, 22],
+          "links": [
+            { "label": "Home Assistant", "url": "http://192.168.1.20:8123", "icon": "🏠" }
+          ]
+        },
+        {
+          "name": "NAS",
+          "ip": "192.168.1.30",
+          "ports": [80, 22, 445, 139],
+          "links": [
+            { "label": "NAS Web UI", "url": "http://192.168.1.30", "icon": "💾" }
+          ]
+        },
+        {
+          "name": "Media Server",
+          "ip": "192.168.1.40",
+          "ports": [22, 8096, 32400],
+          "links": [
+            { "label": "Jellyfin", "url": "http://192.168.1.40:8096", "icon": "🎬" },
+            { "label": "Plex", "url": "http://192.168.1.40:32400/web", "icon": "🎥" }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Smart Home",
+      "icon": "🔌",
+      "hosts": [
+        {
+          "name": "ESPHome Sensor (Living Room)",
+          "ip": "192.168.1.50",
+          "ports": [80],
+          "links": [
+            { "label": "ESPHome Web", "url": "http://192.168.1.50/", "icon": "🛋️" }
+          ]
+        },
+        {
+          "name": "WLED Strip",
+          "ip": "192.168.1.51",
+          "ports": [80],
+          "links": [
+            { "label": "WLED UI", "url": "http://192.168.1.51/", "icon": "🌈" }
+          ]
+        }
+      ]
+    }
+  ]
+}

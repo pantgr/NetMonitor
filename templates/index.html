@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="el">
+<head>
+  <meta charset="utf-8" />
+  <meta name="referrer" content="no-referrer" />
+  <title>NetMonitor — Pantelis LAN</title>
+  <link rel="icon" href="/favicon.ico" type="image/svg+xml" />
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+  <header>
+    <h1>🖧 NetMonitor</h1>
+    <div class="meta">
+      <span id="last-check">—</span>
+      <span id="indicator" class="dot idle" title="idle"></span>
+      <button id="refresh">↻ Refresh</button>
+    </div>
+  </header>
+
+  <main id="dashboard">
+    <div class="loading">Loading…</div>
+  </main>
+
+  <footer>
+    <span>auto-refresh every <span id="interval">30</span>s · click any link να ανοίξει στο browser</span>
+  </footer>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
