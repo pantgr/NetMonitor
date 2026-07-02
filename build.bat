@@ -16,7 +16,8 @@ pyinstaller --noconfirm --onefile --noconsole ^
   --add-data "templates;templates" ^
   --add-data "static;static" ^
   --add-data "hosts.example.json;." ^
-  --icon "static\favicon.svg" ^
+  --add-data "macros.example.json;." ^
+  --icon "static\favicon.ico" ^
   app.py
 
 echo.

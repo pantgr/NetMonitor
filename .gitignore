@@ -17,6 +17,19 @@ hosts.json.bak
 hosts.local.json
 _status.json
 _s.json
+macros.json
+macros.enc
+hostkeys.json
+
+# Internal docs / session artifacts (personal LAN details — never commit)
+CLAUDE.md
+history.md
+reference-dashboard.md
+qbittorrent_lan_bypass_fix_2026-05-01.md
+.test_*
+.build_check.txt
+*build_output.log
+build_tail.log
 
 # IDE / OS
 .vscode/

@@ -5,25 +5,106 @@
   <meta name="referrer" content="no-referrer" />
   <title>NetMonitor — Pantelis LAN</title>
   <link rel="icon" href="/favicon.ico" type="image/svg+xml" />
+  <link rel="stylesheet" href="/static/xterm.css" />
   <link rel="stylesheet" href="/static/style.css" />
+  <script src="/static/xterm.js"></script>
+  <script src="/static/xterm-addon-fit.js"></script>
 </head>
 <body>
   <header>
     <h1>🖧 NetMonitor</h1>
     <div class="meta">
+      <span id="summary" class="summary">—</span>
       <span id="last-check">—</span>
       <span id="indicator" class="dot idle" title="idle"></span>
       <button id="refresh">↻ Refresh</button>
+      <button id="open-config" title="Configure macros">⚙️ Macros</button>
     </div>
   </header>
 
-  <main id="dashboard">
-    <div class="loading">Loading…</div>
+  <main>
+    <div id="macros-panel"></div>
+    <div id="dashboard">
+      <div class="loading">Loading…</div>
+    </div>
   </main>
 
   <footer>
     <span>auto-refresh every <span id="interval">30</span>s · click any link να ανοίξει στο browser</span>
   </footer>
+
+  <aside id="output-drawer" aria-hidden="true">
+    <div class="drawer-header">
+      <div>
+        <div class="drawer-title">Macro output</div>
+        <div class="drawer-sub" id="drawer-sub"></div>
+      </div>
+      <div class="drawer-actions">
+        <button id="drawer-close-all" title="Force-close all SSH sessions">🚫 Close all</button>
+        <button id="drawer-close" title="Close drawer">✕</button>
+      </div>
+    </div>
+    <div class="drawer-body" id="drawer-body"></div>
+  </aside>
+
+  <div id="config-modal" class="modal" aria-hidden="true">
+    <div class="modal-card">
+      <div class="modal-header">
+        <div>
+          <div class="modal-title">⚙️ Macros — Config</div>
+          <div class="modal-sub">DPAPI-encrypted on disk (current user only)</div>
+        </div>
+        <button id="config-close" title="Close (Esc)">✕</button>
+      </div>
+
+      <div class="modal-section modal-section-scroll">
+        <div class="section-head">
+          <strong>Host Credentials</strong>
+          <button id="cfg-host-add" class="btn-primary">＋ Add host</button>
+        </div>
+        <div class="cfg-hint">Per-host SSH credentials. Each host needs its own — no global default.</div>
+        <div id="cfg-hosts" class="cfg-hosts"></div>
+      </div>
+
+      <div class="modal-section modal-section-scroll">
+        <div class="section-head">
+          <strong>Macros</strong>
+          <button id="cfg-add" class="btn-primary">＋ Add macro</button>
+        </div>
+        <div id="cfg-list" class="cfg-list"></div>
+      </div>
+
+      <div class="modal-footer">
+        <span id="cfg-status" class="cfg-status"></span>
+        <button id="cfg-cancel">Cancel</button>
+        <button id="cfg-save" class="btn-primary">💾 Save all</button>
+      </div>
+    </div>
+  </div>
+
+  <template id="macro-row-tpl">
+    <div class="cfg-row">
+      <div class="row-line">
+        <input data-f="icon" type="text" class="in-icon" placeholder="▶" maxlength="3" />
+        <input data-f="id" type="text" class="in-id" placeholder="unique_id" autocomplete="off" />
+        <input data-f="name" type="text" class="in-name" placeholder="Display name" autocomplete="off" />
+        <label class="cb"><input data-f="confirm_required" type="checkbox" /> confirm</label>
+        <button class="row-del" title="Delete this macro">🗑</button>
+      </div>
+      <input data-f="description" type="text" class="in-desc" placeholder="Description (optional)" autocomplete="off" />
+      <textarea data-f="command" class="in-cmd" rows="2" placeholder="Shell command to run on every target"></textarea>
+      <textarea data-f="targets" class="in-targets" rows="2" placeholder="targets — one IP/host per line or comma-separated"></textarea>
+    </div>
+  </template>
+
+  <template id="host-cred-row-tpl">
+    <div class="cfg-host-row">
+      <input data-f="ip" type="text" class="in-host-ip" placeholder="192.168.x.y" autocomplete="off" />
+      <input data-f="user" type="text" class="in-host-user" placeholder="root" autocomplete="off" />
+      <input data-f="password" type="password" class="in-host-pass" placeholder="ssh password" autocomplete="new-password" />
+      <button class="row-del host-del" title="Delete this credential entry">🗑</button>
+    </div>
+  </template>
 
   <script src="/static/app.js"></script>
 </body>

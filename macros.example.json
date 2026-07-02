@@ -1,0 +1,53 @@
+{
+  "host_credentials": {},
+  "macros": [
+    {
+      "id": "os_update_all_debian",
+      "name": "OS Update (Debian VMs)",
+      "icon": "📦",
+      "description": "apt update + upgrade on all Debian VMs",
+      "command": "apt-get update -y && apt-get upgrade -y",
+      "targets": [
+        "192.168.1.20",
+        "192.168.1.21",
+        "192.168.1.22"
+      ],
+      "confirm_required": true
+    },
+    {
+      "id": "uptime_check",
+      "name": "Uptime check",
+      "icon": "⏱️",
+      "description": "Quick uptime + load average on selected VMs",
+      "command": "uptime",
+      "targets": [
+        "192.168.1.20",
+        "192.168.1.21"
+      ],
+      "confirm_required": false
+    },
+    {
+      "id": "disk_usage",
+      "name": "Disk usage",
+      "icon": "💽",
+      "description": "df -h on selected VMs",
+      "command": "df -h --output=source,size,used,avail,pcent,target -x tmpfs -x devtmpfs -x squashfs",
+      "targets": [
+        "192.168.1.20",
+        "192.168.1.10"
+      ],
+      "confirm_required": false
+    },
+    {
+      "id": "memory_top5",
+      "name": "Memory top-5 processes",
+      "icon": "🧠",
+      "description": "Top 5 processes by RSS",
+      "command": "ps -eo pid,user,rss,comm --sort=-rss | head -n 6",
+      "targets": [
+        "192.168.1.20"
+      ],
+      "confirm_required": false
+    }
+  ]
+}
